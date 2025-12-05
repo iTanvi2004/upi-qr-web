@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UPI QR Generator — Tanvi</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="left card form-card">
+      <h1 class="title">UPI QR <span class="accent">Generator</span></h1>
+      <p class="subtitle">Fast • Secure • Scan to pay</p>
+
+      <form id="qrForm" class="simple-form" autocomplete="off">
+        <label class="single-label">Enter your UPI ID
+          <input id="pa" name="pa" placeholder="example: yourname@bank" required />
+        </label>
+
+        <div class="actions">
+          <button id="generateBtn" type="submit" class="btn primary">Generate QR</button>
+          <button id="downloadBtn" type="button" class="btn" disabled>Download PNG</button>
+          <button id="copyUriBtn" type="button" class="btn" disabled>Copy UPI URL</button>
+        </div>
+
+        <p id="msg" class="msg"></p>
+      </form>
+    </section>
+
+    <section class="right card preview-card">
+      <div id="spinner" class="spinner hidden" aria-hidden="true"></div>
+      <div class="qr-wrap">
+        <img id="qrImage" class="qr-image hidden" alt="UPI QR" />
+      </div>
+      <p class="uri-line"><strong>UPI URL:</strong> <code id="upiUri">—</code></p>
+    </section>
+
+    <footer class="footer">
+      <div class="logo-row">
+        <!-- Simple circular logo -->
+        <svg class="logo-mark" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#5682B1"/>
+              <stop offset="1" stop-color="#739EC9"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="url(#g)"/>
+          <text x="50" y="58" text-anchor="middle" font-size="38" font-family="Arial" fill="#fff" font-weight="700">TV</text>
+        </svg>
+
+        <div class="foot-text">
+          <div class="by">Built by</div>
+          <div class="name">Tanvi Vishwakarma</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
